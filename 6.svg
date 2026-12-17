@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<defs>
+ <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#eef0f4"/><stop offset="1" stop-color="#c4c8d0"/>
+ </linearGradient>
+ <radialGradient id="sheen" cx=".35" cy=".18" r=".7">
+  <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+ </radialGradient>
+ <linearGradient id="bump" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#f4f5f8"/><stop offset="1" stop-color="#b9bdc6"/>
+ </linearGradient>
+ <radialGradient id="well" cx=".5" cy=".42" r=".6">
+  <stop offset=".7" stop-color="#0c0d10"/><stop offset="1" stop-color="#2a2c32"/>
+ </radialGradient>
+ <radialGradient id="cap" cx=".4" cy=".3" r=".75">
+  <stop offset="0" stop-color="#5c606b"/><stop offset=".6" stop-color="#2c2f36"/><stop offset="1" stop-color="#15161a"/>
+ </radialGradient>
+ <radialGradient id="dish" cx=".55" cy=".65" r=".7">
+  <stop offset="0" stop-color="#40434b"/><stop offset="1" stop-color="#1a1b20"/>
+ </radialGradient>
+ <radialGradient id="btn" cx=".4" cy=".3" r=".8">
+  <stop offset="0" stop-color="#686c77"/><stop offset=".55" stop-color="#2b2d34"/><stop offset="1" stop-color="#121316"/>
+ </radialGradient>
+ <linearGradient id="dpad" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#555964"/><stop offset="1" stop-color="#1b1c21"/>
+ </linearGradient>
+ <radialGradient id="home" cx=".5" cy=".5" r=".5">
+  <stop offset="0" stop-color="#e9f6ff"/><stop offset=".55" stop-color="#9fd4ff"/><stop offset="1" stop-color="#3b6c99"/>
+ </radialGradient>
+ <filter id="sh" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+ <filter id="s2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+ <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+ <path id="shape" d="M250 172C300 152 360 160 400 160C440 160 500 152 550 172C622 178 662 212 682 272C706 352 726 430 716 470C706 512 654 522 628 490C598 454 574 410 540 400C480 392 320 392 260 400C226 410 202 454 172 490C146 522 94 512 84 470C74 430 94 352 118 272C138 212 178 178 250 172Z"/>
+</defs>
+<!-- bayangan lantai -->
+<ellipse cx="400" cy="522" rx="300" ry="26" fill="#000" opacity=".35" filter="url(#sh)"/>
+<!-- bumper -->
+<rect x="206" y="146" width="140" height="44" rx="20" fill="url(#bump)"/>
+<rect x="454" y="146" width="140" height="44" rx="20" fill="url(#bump)"/>
+<rect x="214" y="150" width="120" height="6" rx="3" fill="#fff" opacity=".8"/>
+<rect x="466" y="150" width="120" height="6" rx="3" fill="#fff" opacity=".8"/>
+<!-- badan -->
+<use href="#shape" fill="url(#body)"/>
+<use href="#shape" fill="url(#sheen)"/>
+<use href="#shape" fill="none" stroke="#8a8f99" stroke-width="2.5" opacity=".6"/>
+<path d="M150 250C175 200 215 184 262 180C320 166 370 170 400 170C430 170 480 166 538 180C585 184 625 200 650 250" fill="none" stroke="#fff" stroke-width="3" opacity=".9" stroke-linecap="round"/>
+<!-- tekstur grip -->
+<g fill="#000" opacity=".06">
+ <path d="M112 420C100 460 104 492 128 498C150 504 170 480 190 450C170 470 140 480 112 420Z"/>
+ <path d="M688 420C700 460 696 492 672 498C650 504 630 480 610 450C630 470 660 480 688 420Z"/>
+</g>
+<!-- panel tengah -->
+<path d="M330 215C360 205 440 205 470 215C482 245 482 300 470 330C440 340 360 340 330 330C318 300 318 245 330 215Z" fill="#000" opacity=".05"/>
+<!-- analog kiri -->
+<circle cx="262" cy="265" r="56" fill="url(#well)"/>
+<circle cx="264" cy="272" r="42" fill="#000" opacity=".55" filter="url(#s2)"/>
+<circle cx="262" cy="265" r="41" fill="url(#cap)"/>
+<circle cx="262" cy="265" r="29" fill="url(#dish)"/>
+<circle cx="262" cy="265" r="34" fill="none" stroke="#0e0f12" stroke-width="2" stroke-dasharray="3 4" opacity=".8"/>
+<path d="M232 248A35 35 0 0 1 270 228" fill="none" stroke="#fff" stroke-width="2.5" opacity=".35" stroke-linecap="round"/>
+<!-- analog kanan -->
+<circle cx="478" cy="352" r="56" fill="url(#well)"/>
+<circle cx="480" cy="359" r="42" fill="#000" opacity=".55" filter="url(#s2)"/>
+<circle cx="478" cy="352" r="41" fill="url(#cap)"/>
+<circle cx="478" cy="352" r="29" fill="url(#dish)"/>
+<circle cx="478" cy="352" r="34" fill="none" stroke="#0e0f12" stroke-width="2" stroke-dasharray="3 4" opacity=".8"/>
+<path d="M448 335A35 35 0 0 1 486 315" fill="none" stroke="#fff" stroke-width="2.5" opacity=".35" stroke-linecap="round"/>
+<!-- d-pad -->
+<circle cx="326" cy="352" r="52" fill="#000" opacity=".1"/>
+<g transform="translate(326 352)">
+ <path d="M-14 -40H14V-14H40V14H14V40H-14V14H-40V-14H-14Z" fill="#000" opacity=".5" transform="translate(2 4)" filter="url(#s2)"/>
+ <path d="M-14 -40Q-14 -44 -10 -44H10Q14 -44 14 -40V-14H40Q44 -14 44 -10V10Q44 14 40 14H14V40Q14 44 10 44H-10Q-14 44 -14 40V14H-40Q-44 14 -44 10V-10Q-44 -14 -40 -14H-14Z" fill="url(#dpad)"/>
+ <circle r="8" fill="#000" opacity=".25"/>
+ <g fill="#cfd3dc" opacity=".55"><path d="M0 -36l-5 8h10z"/><path d="M0 36l-5 -8h10z"/><path d="M-36 0l8 -5v10z"/><path d="M36 0l-8 -5v10z"/></g>
+</g>
+<!-- tombol aksi -->
+<g>
+ <circle cx="540" cy="266" r="68" fill="#000" opacity=".05"/>
+ <g id="fb">
+  <circle cx="540" cy="226" r="20" fill="#000" opacity=".5" filter="url(#s2)"/>
+  <circle cx="540" cy="223" r="19" fill="url(#btn)"/>
+ </g>
+ <use href="#fb" transform="translate(0 84)"/>
+ <use href="#fb" transform="translate(-42 42)"/>
+ <use href="#fb" transform="translate(42 42)"/>
+ <g opacity=".85"><circle cx="540" cy="223" r="4" fill="#7fe0b8"/><circle cx="540" cy="307" r="4" fill="#8ec9ff"/><circle cx="582" cy="265" r="4" fill="#ff8a9b"/><circle cx="498" cy="265" r="4" fill="#ffd36b"/></g>
+ <g fill="#fff" opacity=".35">
+  <ellipse cx="535" cy="214" rx="7" ry="4"/><ellipse cx="535" cy="298" rx="7" ry="4"/>
+  <ellipse cx="493" cy="256" rx="7" ry="4"/><ellipse cx="577" cy="256" rx="7" ry="4"/>
+ </g>
+</g>
+<!-- tombol menu & home -->
+<rect x="346" y="244" width="30" height="13" rx="6.5" fill="#101114"/><rect x="348" y="245" width="26" height="5" rx="2.5" fill="#fff" opacity=".18"/>
+<rect x="424" y="244" width="30" height="13" rx="6.5" fill="#101114"/><rect x="426" y="245" width="26" height="5" rx="2.5" fill="#fff" opacity=".18"/>
+<circle cx="400" cy="300" r="22" fill="#9fd4ff" opacity=".45" filter="url(#glow)"/>
+<circle cx="400" cy="300" r="17" fill="#121316"/>
+<circle cx="400" cy="300" r="13" fill="url(#home)"/>
+<circle cx="400" cy="300" r="13" fill="none" stroke="#fff" stroke-width="1" opacity=".6"/>
+<!-- LED pemain -->
+<g fill="#9fd4ff"><circle cx="385" cy="212" r="2.4"/><circle cx="395" cy="212" r="2.4" opacity=".35"/><circle cx="405" cy="212" r="2.4" opacity=".35"/><circle cx="415" cy="212" r="2.4" opacity=".35"/></g>
+</svg>

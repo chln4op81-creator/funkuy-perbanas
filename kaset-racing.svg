@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#1a1040"/><stop offset=".45" stop-color="#6b2a7a"/><stop offset=".75" stop-color="#ff6a5c"/><stop offset="1" stop-color="#ffb347"/>
+ </linearGradient>
+ <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+  <stop offset="0" stop-color="#fff4c2"/><stop offset=".6" stop-color="#ffd166"/><stop offset="1" stop-color="#ff8a3d"/>
+ </radialGradient>
+ <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#2a0f3d"/><stop offset="1" stop-color="#0b0618"/>
+ </linearGradient>
+ <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".32" stop-color="#fff" stop-opacity=".0"/><stop offset=".36" stop-color="#fff" stop-opacity=".22"/><stop offset=".48" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+ </linearGradient>
+ <linearGradient id="spine" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#0d1a33"/><stop offset="1" stop-color="#1d3360"/>
+ </linearGradient>
+ <linearGradient id="disc" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#e8ecf2"/><stop offset=".25" stop-color="#b9f0ff"/><stop offset=".4" stop-color="#f5c6ff"/><stop offset=".55" stop-color="#fff6c8"/><stop offset=".75" stop-color="#c9d1dc"/><stop offset="1" stop-color="#9aa3b0"/>
+ </linearGradient>
+ <radialGradient id="discr" cx=".5" cy=".5" r=".5">
+  <stop offset=".18" stop-color="#fff" stop-opacity="0"/><stop offset=".2" stop-color="#7c8592" stop-opacity=".5"/><stop offset=".33" stop-color="#fff" stop-opacity=".0"/><stop offset=".97" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#6c7480" stop-opacity=".6"/>
+ </radialGradient>
+ <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="14"/></filter>
+ <filter id="b4"><feGaussianBlur stdDeviation="4"/></filter>
+ <clipPath id="cov"><rect x="7" y="7" width="186" height="266" rx="3"/></clipPath>
+</defs>
+<!-- bayangan -->
+<ellipse cx="420" cy="512" rx="200" ry="24" fill="#000" opacity=".4" filter="url(#sh)"/>
+<!-- disc di belakang -->
+<g transform="translate(560 300)">
+ <circle r="150" fill="#000" opacity=".25" filter="url(#b4)" transform="translate(6 10)"/>
+ <circle r="150" fill="url(#disc)"/>
+ <circle r="150" fill="url(#discr)"/>
+ <circle r="46" fill="#dfe4ea" stroke="#aab2bd" stroke-width="2"/>
+ <circle r="16" fill="#0000" stroke="#8d96a3" stroke-width="2"/>
+ <path d="M-120 -80A145 145 0 0 1 40 -145" fill="none" stroke="#fff" stroke-width="6" opacity=".5" stroke-linecap="round"/>
+</g>
+<!-- spine -->
+<path d="M262 104L290 112L290 496L262 482Z" fill="url(#spine)"/>
+<path d="M262 104L290 112" stroke="#4d6aa8" stroke-width="1.5"/>
+<!-- sampul (ruang datar 200x280, diproyeksikan) -->
+<g transform="matrix(1.22 .12 0 1.37 290 112)">
+ <rect width="200" height="280" rx="6" fill="#16305e"/>
+ <g clip-path="url(#cov)">
+  <rect width="200" height="280" fill="url(#sky)"/>
+  <circle cx="100" cy="150" r="46" fill="url(#sun)"/>
+  <g fill="#2a0f3d" opacity=".55"><rect x="40" y="140" width="120" height="3"/><rect x="40" y="152" width="120" height="4"/><rect x="40" y="166" width="120" height="5"/></g>
+  <path d="M0 196L30 170L55 184L85 160L110 182L140 158L170 180L200 166V200H0Z" fill="#3a1650"/>
+  <path d="M0 200H200V280H0Z" fill="url(#road)"/>
+  <g stroke="#ff4fd8" stroke-width=".9" opacity=".8" fill="none">
+   <path d="M100 200L-60 280M100 200L0 280M100 200L60 280M100 200L140 280M100 200L200 280M100 200L260 280"/>
+   <path d="M0 206H200M0 214H200M0 226H200M0 242H200M0 264H200"/>
+  </g>
+  <!-- mobil -->
+  <g transform="translate(100 248)">
+   <ellipse cy="16" rx="44" ry="5" fill="#000" opacity=".6"/>
+   <path d="M-42 12L-40 0Q-38 -6 -30 -8L-18 -10L-8 -20Q-4 -23 4 -23H18Q24 -23 28 -18L34 -10L40 -8Q44 -6 44 0L42 12Z" fill="#111027"/>
+   <path d="M-14 -11L-6 -19H16L24 -11Z" fill="#4cc9f0" opacity=".55"/>
+   <rect x="-40" y="0" width="12" height="4" rx="1" fill="#ff3b5c"/><rect x="28" y="0" width="12" height="4" rx="1" fill="#ff3b5c"/>
+   <rect x="-38" y="6" width="76" height="2" fill="#ff4fd8" opacity=".7"/>
+  </g>
+  <!-- judul -->
+  <text x="100" y="52" text-anchor="middle" font-family="Fredoka,Arial Black,sans-serif" font-weight="700" font-size="34" fill="#fff" letter-spacing="1" stroke="#1a1040" stroke-width="1.5" paint-order="stroke">NEON</text>
+  <text x="100" y="86" text-anchor="middle" font-family="Fredoka,Arial Black,sans-serif" font-weight="700" font-size="34" fill="#4cf0e6" letter-spacing="1" stroke="#1a1040" stroke-width="1.5" paint-order="stroke">DRIFT</text>
+  <text x="100" y="102" text-anchor="middle" font-family="DM Sans,Arial,sans-serif" font-size="8" fill="#fff" letter-spacing="3" opacity=".85">MIDNIGHT EDITION</text>
+  <!-- rating -->
+  <rect x="12" y="246" width="20" height="24" rx="2" fill="#fff"/><text x="22" y="262" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="10" fill="#111">12+</text>
+ </g>
+ <!-- bingkai plastik -->
+ <rect x="1.5" y="1.5" width="197" height="277" rx="5" fill="none" stroke="#2c4a86" stroke-width="3"/>
+ <rect width="200" height="280" rx="6" fill="url(#gloss)"/>
+</g>
+<path d="M290 112L534 136" stroke="#fff" stroke-width="1.5" opacity=".45"/>
+</svg>

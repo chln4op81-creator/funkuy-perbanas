@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFC400">
+  <title>Admin Portal – FUNKUY.COM</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 36'%3E%3Cg stroke='%230B0820' stroke-width='2'%3E%3Crect x='1' y='1' width='15' height='15' rx='4' fill='%23FF4F6E'/%3E%3Crect x='18' y='1' width='15' height='15' rx='4' fill='%23fff'/%3E%3Crect x='35' y='1' width='15' height='15' rx='4' fill='%232EE6A0'/%3E%3Crect x='1' y='19' width='15' height='15' rx='4' fill='%234CC9F0'/%3E%3Crect x='18' y='19' width='15' height='15' rx='4' fill='%23B388FF'/%3E%3Crect x='35' y='19' width='15' height='15' rx='4' fill='%23FFA01C'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <style>
+    .login-box {
+      max-width: 440px;
+      margin: 48px auto;
+      background: var(--card);
+      border: 2.5px solid var(--line);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 6px 6px 0 var(--line);
+    }
+    .adm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ink);
+      color: var(--yel);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      letter-spacing: .5px;
+    }
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .tbl-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 2.5px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 4px 4px 0 var(--line);
+    }
+    .prod-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 2.5px solid var(--line);
+      border-radius: 16px;
+      margin-bottom: 12px;
+      background: var(--card);
+      box-shadow: 3px 3px 0 var(--line);
+      flex-wrap: wrap;
+    }
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar" aria-hidden="true">
+    <div class="mq">
+      <span>PORTAL PEMILIK TOKO FUNKUY.COM</span>
+      <span>SINKRONISASI REAL-TIME KE DATABASE SUPABASE</span>
+      <span>KELOLA STOK, HARGA & PESANAN MASUK</span>
+      <span>PORTAL PEMILIK TOKO FUNKUY.COM</span>
+      <span>SINKRONISASI REAL-TIME KE DATABASE SUPABASE</span>
+      <span>KELOLA STOK, HARGA & PESANAN MASUK</span>
+    </div>
+  </div>
+
+  <header id="hd">
+    <div class="w hrow">
+      <a class="brandw" href="admin.html" aria-label="FUNKUY.COM Admin">
+        <span class="logo"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <b class="brand">FUNKUY<span>.COM</span></b>
+        <span class="adm-badge">ADMIN</span>
+      </a>
+      <div class="hact" id="hd-actions"></div>
+    </div>
+    <nav class="w nv" id="adm-nav" aria-label="Menu Admin"></nav>
+  </header>
+
+  <main class="w" id="main">
+    <p class="note" style="text-align:center;margin-top:80px">Memuat portal admin...</p>
+  </main>
+
+  <footer id="ft">
+    <div class="w">
+      <div class="fbot">
+        <span>© 2026 FUNKUY.COM · Admin Control Panel</span>
+        <span>Terhubung langsung ke Supabase Realtime</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/data.js?v=4"></script>
+  <script>
+    'use strict';
+
+    const ADM_SESSION_KEY = 'funkuy_admin_user';
+    const THEME_KEY = 'funkuy_admin_theme';
+    const ST = ['Menunggu bayar', 'Dibayar', 'Dikemas', 'Dikirim', 'Tiba'];
+    const STC = ['yel', 'blu', 'blu', 'pur', 'grn'];
+    const rp = n => 'Rp' + Math.round(n || 0).toLocaleString('id-ID');
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const tgl = t => new Date(t).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+    const todayObj = new Date();
+    const pad2 = n => String(n).padStart(2, '0');
+    const defaultDate = `${todayObj.getFullYear()}-${pad2(todayObj.getMonth() + 1)}-${pad2(todayObj.getDate())}`;
+    const defaultMonth = `${todayObj.getFullYear()}-${pad2(todayObj.getMonth() + 1)}`;
+    const defaultYear = String(todayObj.getFullYear());
+
+    let adminUser = null;
+    let tab = 'pesanan';
+    let orders = [];
+    let products = [];
+    let searchQ = '';
+    let orderFilter = 'proses'; // 'proses' | 'kirim' | 'selesai' | 'semua'
+    let omzetMode = 'harian';   // 'harian' | 'bulanan' | 'tahunan'
+    let pickedDate = defaultDate;
+    let pickedMonth = defaultMonth;
+    let pickedYear = defaultYear;
+
+    function applyTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      localStorage.setItem(THEME_KEY, isDark ? 'light' : 'dark');
+      applyTheme();
+      renderHeader();
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('on');
+      clearTimeout(toast.t);
+      toast.t = setTimeout(() => el.classList.remove('on'), 2800);
+    }
+
+    async function init() {
+      applyTheme();
+      if (!db) {
+        renderHeader();
+        document.getElementById('main').innerHTML = '<div class="login-box"><h2>Koneksi Supabase Gagal</h2><p class="note">Periksa SUPABASE_URL dan SUPABASE_ANON_KEY di js/data.js</p></div>';
+        return;
+      }
+      const saved = sessionStorage.getItem(ADM_SESSION_KEY);
+      if (saved) {
+        adminUser = JSON.parse(saved);
+        await loadData();
+      }
+      setupRealtime();
+      render();
+    }
+
+    async function loadData() {
+      const [resP, resO] = await Promise.all([
+        db.from('products').select('*').order('id', { ascending: true }),
+        db.from('orders').select('*').order('at', { ascending: false })
+      ]);
+      if (resP.data) products = resP.data;
+      if (resO.data) orders = resO.data;
+    }
+
+    function setupRealtime() {
+      db.channel('realtime-admin')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, async () => {
+          await loadData();
+          if (adminUser) render();
+        })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, async payload => {
+          await loadData();
+          if (adminUser) {
+            if (payload.eventType === 'INSERT') {
+              toast('🔔 Pesanan baru masuk: ' + payload.new.id);
+            }
+            render();
+          }
+        })
+        .subscribe();
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-login');
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa...';
+
+      const username = e.target.username.value.trim();
+      const password = e.target.pw.value;
+
+      const { data, error } = await db
+        .from('admins')
+        .select('id, username')
+        .eq('username', username)
+        .eq('password', password)
+        .maybeSingle();
+
+      if (error || !data) {
+        toast('Login gagal: Username atau password salah');
+        btn.disabled = false;
+        btn.textContent = 'Masuk Dashboard';
+        return;
+      }
+
+      adminUser = data;
+      sessionStorage.setItem(ADM_SESSION_KEY, JSON.stringify(data));
+      toast('Selamat datang kembali, ' + data.username + '!');
+      await loadData();
+      render();
+    }
+
+    function handleLogout() {
+      sessionStorage.removeItem(ADM_SESSION_KEY);
+      adminUser = null;
+      render();
+    }
+
+    async function advanceOrder(id) {
+      const o = orders.find(x => x.id === id);
+      if (!o || o.batal || o.st >= 3) return;
+      const nextSt = o.st + 1;
+      const log = o.log || {};
+      log[nextSt] = Date.now();
+      let resi = o.resi || '';
+      if (nextSt === 3 && !resi) {
+        resi = 'JNE' + Math.floor(1e9 + Math.random() * 9e9);
+      }
+
+      const { error } = await db.from('orders').update({ st: nextSt, log, resi }).eq('id', id);
+      if (error) return toast('Gagal update pesanan: ' + error.message);
+
+      o.st = nextSt;
+      o.log = log;
+      o.resi = resi;
+      toast(`Pesanan ${id} → ${ST[nextSt]}`);
+      render();
+    }
+
+    async function cancelOrder(id) {
+      const o = orders.find(x => x.id === id);
+      if (!o || o.batal || !confirm(`Batalkan pesanan ${id}? Stok akan dikembalikan.`)) return;
+
+      const batalAt = Date.now();
+      const { error } = await db.from('orders').update({ batal: batalAt }).eq('id', id);
+      if (error) return toast('Gagal membatalkan: ' + error.message);
+
+      for (const [key, qty] of Object.entries(o.it || {})) {
+        const pid = Number(key.split('|')[0]);
+        await db.rpc('update_product_stock', { p_id: pid, qty_delta: qty });
+      }
+      await loadData();
+      toast(`Pesanan ${id} dibatalkan`);
+      render();
+    }
+
+    async function changeStock(id, delta) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const newStock = Math.max(0, (p.s || 0) + delta);
+      const { error } = await db.from('products').update({ s: newStock }).eq('id', id);
+      if (error) return toast('Gagal ubah stok: ' + error.message);
+      p.s = newStock;
+      render();
+    }
+
+    async function changePrice(id, val) {
+      const price = Math.round(Number(val));
+      if (!price || price <= 0) return;
+      const { error } = await db.from('products').update({ p: price }).eq('id', id);
+      if (error) return toast('Gagal ubah harga: ' + error.message);
+      const p = products.find(x => x.id === id);
+      if (p) p.p = price;
+      toast('Harga diperbarui ke ' + rp(price));
+    }
+
+    function renderHeader() {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      const sunIco = '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+      const moonIco = '<svg class="ico" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>';
+
+      const actions = document.getElementById('hd-actions');
+      const nav = document.getElementById('adm-nav');
+
+      actions.innerHTML = `
+        <button class="hbt" onclick="toggleTheme()" aria-label="Ganti tema">${isDark ? sunIco : moonIco}</button>
+        <a href="index.html" target="_blank" class="b s" style="background:var(--card);color:var(--ink)">Lihat Toko ↗</a>
+        ${adminUser ? `<button class="b s k" onclick="handleLogout()">Keluar</button>` : ''}
+      `;
+
+      if (adminUser) {
+        nav.innerHTML = `
+          <a href="#" class="${tab === 'pesanan' ? 'on' : ''}" onclick="event.preventDefault();tab='pesanan';render()">📦 Daftar Pesanan (${orders.length})</a>
+          <a href="#" class="${tab === 'produk' ? 'on' : ''}" onclick="event.preventDefault();tab='produk';render()">🎮 Produk & Stok (${products.length})</a>
+          <a href="#" class="${tab === 'omzet' ? 'on' : ''}" onclick="event.preventDefault();tab='omzet';render()">📊 Laporan Omzet</a>
+          <span class="sp"></span>
+          <span style="font-size:13px;font-weight:700;color:#0B0820">Halo, ${esc(adminUser.username)}</span>
+        `;
+      } else {
+        nav.innerHTML = `<span style="font-size:13px;font-weight:700;color:#0B0820">Silakan login untuk mengelola toko</span>`;
+      }
+    }
+
+    function render() {
+      renderHeader();
+      const main = document.getElementById('main');
+
+      if (!adminUser) {
+        main.innerHTML = `
+          <div class="login-box">
+            <div style="margin-bottom:18px">
+              <span class="eb">🔒 Khusus Pemilik Toko</span>
+              <h1 class="ttl" style="font-size:26px;margin-top:8px">Login Admin FUNKUY</h1>
+              <p class="note">Masuk menggunakan username dan password pemilik toko.</p>
+            </div>
+            <form onsubmit="handleLogin(event)" class="col" style="gap:14px">
+              <label class="fl">Username
+                <input class="in" type="text" name="username" required placeholder="admin" autocomplete="username">
+              </label>
+              <label class="fl">Password
+                <input class="in" type="password" name="pw" required placeholder="••••••••" autocomplete="current-password">
+              </label>
+              <button class="b y full" id="btn-login">Masuk Dashboard</button>
+              <a href="index.html" class="b s ghost full" style="text-align:center">← Kembali ke Halaman Toko</a>
+            </form>
+          </div>`;
+        return;
+      }
+
+      const validOrders = orders.filter(o => !o.batal);
+      const omzet = validOrders.filter(o => o.st >= 1).reduce((sum, o) => sum + Number(o.total || 0), 0);
+      const perluKirim = validOrders.filter(o => o.st === 1 || o.st === 2).length;
+      const stokMenipis = products.filter(p => p.s <= 3).length;
+
+      let content = '';
+      if (tab === 'pesanan') {
+        const cntProses = orders.filter(o => !o.batal && o.st <= 2).length;
+        const cntKirim  = orders.filter(o => !o.batal && o.st === 3).length;
+        const cntSelesai = orders.filter(o => o.batal || o.st === 4).length;
+
+        const filteredOrders = orders.filter(o => {
+          if (orderFilter === 'proses' && (o.batal || o.st > 2)) return false;
+          if (orderFilter === 'kirim' && (o.batal || o.st !== 3)) return false;
+          if (orderFilter === 'selesai' && (!o.batal && o.st !== 4)) return false;
+
+          if (!searchQ) return true;
+          return o.id.toLowerCase().includes(searchQ) ||
+                 (o.addr?.nama || '').toLowerCase().includes(searchQ);
+        });
+
+        content = `
+          <div class="sec-h">
+            <div><h2>Daftar Pesanan</h2><p>Kelola pembayaran, pengemasan, dan nomor resi pengiriman.</p></div>
+            <input class="in s" style="max-width:260px" placeholder="Cari ID / nama pembeli..." value="${esc(searchQ)}" oninput="searchQ=this.value.toLowerCase();render()">
+          </div>
+
+          <div class="tabs" style="margin-bottom:14px">
+            <button class="${orderFilter === 'proses' ? 'on' : ''}" onclick="orderFilter='proses';render()">⚡ Perlu Diproses (${cntProses})</button>
+            <button class="${orderFilter === 'kirim' ? 'on' : ''}" onclick="orderFilter='kirim';render()">🚚 Dikirim (${cntKirim})</button>
+            <button class="${orderFilter === 'selesai' ? 'on' : ''}" onclick="orderFilter='selesai';render()">✅ Tiba / Selesai (${cntSelesai})</button>
+            <button class="${orderFilter === 'semua' ? 'on' : ''}" onclick="orderFilter='semua';render()">Semua (${orders.length})</button>
+          </div>
+
+          <div class="tbl-wrap">
+            <table class="itbl">
+              <thead>
+                <tr>
+                  <th>ID Pesanan</th>
+                  <th>Pembeli & Alamat</th>
+                  <th>Item</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filteredOrders.map(o => {
+                  const items = Object.entries(o.it || {}).map(([k, q]) => {
+                    const [pid, vr] = k.split('|');
+                    const prod = products.find(x => x.id == pid);
+                    return `${prod ? esc(prod.n) : 'Produk #' + pid}${vr ? ' (' + esc(vr) + ')' : ''} ×${q}`;
+                  }).join('<br>');
+                  const addr = o.addr || {};
+                  const statusBadge = o.batal
+                    ? '<span class="pill c-ink">Dibatalkan</span>'
+                    : `<span class="pill c-${STC[o.st]}">${ST[o.st]}</span>`;
+
+                  return `
+                    <tr>
+                      <td><b>${esc(o.id)}</b><br><small class="note">${tgl(o.at)}</small>${o.resi ? `<br><small>Resi: <b>${esc(o.resi)}</b></small>` : ''}</td>
+                      <td><b>${esc(addr.nama || '-')}</b> (${esc(addr.wa || '-')})<br><small class="note">${esc(addr.al || '')}, ${esc(addr.kota || '')}</small></td>
+                      <td>${items}</td>
+                      <td><b>${rp(o.total)}</b><br><small class="note">${esc(o.metode || '')}</small></td>
+                      <td>${statusBadge}</td>
+                      <td>
+                        <div class="bar">
+                          ${!o.batal && o.st < 3 ? `<button class="b xs y" onclick="advanceOrder('${o.id}')">→ ${ST[o.st + 1]}</button>` : ''}
+                          ${!o.batal && o.st === 3 ? `<small class="note">Menunggu konfirmasi pembeli</small>` : ''}
+                          ${!o.batal && o.st === 4 ? `<small class="note" style="color:var(--grn)">✓ Diterima pembeli</small>` : ''}
+                          ${!o.batal && o.st < 3 ? `<button class="b xs ghost" onclick="cancelOrder('${o.id}')">Batal</button>` : ''}
+                        </div>
+                      </td>
+                    </tr>`;
+                }).join('') || '<tr><td colspan="6" class="note" style="text-align:center;padding:24px">Tidak ada pesanan di kategori ini.</td></tr>'}
+              </tbody>
+            </table>
+          </div>`;
+      } else if (tab === 'omzet') {
+        const paidOrders = orders.filter(o => !o.batal && o.st >= 1);
+
+        // Kumpulkan daftar tahun yang tersedia dari transaksi + tahun sekarang
+        const yearSet = new Set([todayObj.getFullYear()]);
+        paidOrders.forEach(o => yearSet.add(new Date(o.at).getFullYear()));
+        const availableYears = Array.from(yearSet).sort((a, b) => b - a);
+
+        // Filter transaksi berdasarkan tanggal / bulan / tahun yang dipilih
+        let periodeLabel = '';
+        const selectedOrders = paidOrders.filter(o => {
+          const d = new Date(o.at);
+          const y = d.getFullYear();
+          const m = pad2(d.getMonth() + 1);
+          const day = pad2(d.getDate());
+
+          if (omzetMode === 'harian') {
+            return `${y}-${m}-${day}` === pickedDate;
+          } else if (omzetMode === 'bulanan') {
+            return `${y}-${m}` === pickedMonth;
+          } else {
+            return String(y) === String(pickedYear);
+          }
+        });
+
+        if (omzetMode === 'harian') {
+          const [yy, mm, dd] = pickedDate.split('-').map(Number);
+          periodeLabel = new Date(yy, mm - 1, dd).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        } else if (omzetMode === 'bulanan') {
+          const [yy, mm] = pickedMonth.split('-').map(Number);
+          periodeLabel = new Date(yy, mm - 1, 1).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+        } else {
+          periodeLabel = `Tahun ${pickedYear}`;
+        }
+
+        const totalOmzetTerpilih = selectedOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+        const totalItemTerpilih = selectedOrders.reduce((s, o) => s + Object.values(o.it || {}).reduce((a, b) => a + Number(b || 0), 0), 0);
+
+        let pickerControl = '';
+        if (omzetMode === 'harian') {
+          pickerControl = `
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700">
+              <span>Pilih Tanggal:</span>
+              <input class="in s" type="date" value="${esc(pickedDate)}" onchange="pickedDate=this.value;render()">
+            </label>
+            <button class="b xs ghost" onclick="pickedDate='${defaultDate}';render()">Hari Ini</button>`;
+        } else if (omzetMode === 'bulanan') {
+          pickerControl = `
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700">
+              <span>Pilih Bulan:</span>
+              <input class="in s" type="month" value="${esc(pickedMonth)}" onchange="pickedMonth=this.value;render()">
+            </label>
+            <button class="b xs ghost" onclick="pickedMonth='${defaultMonth}';render()">Bulan Ini</button>`;
+        } else {
+          pickerControl = `
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700">
+              <span>Pilih Tahun:</span>
+              <select class="in s" style="width:120px" onchange="pickedYear=this.value;render()">
+                ${availableYears.map(yr => `<option value="${yr}" ${String(yr) === String(pickedYear) ? 'selected' : ''}>${yr}</option>`).join('')}
+              </select>
+            </label>
+            <button class="b xs ghost" onclick="pickedYear='${defaultYear}';render()">Tahun Ini</button>`;
+        }
+
+        content = `
+          <div class="sec-h">
+            <div><h2>Laporan Omzet Toko</h2><p>Pilih periode tanggal, bulan, atau tahun untuk melihat detail pendapatan.</p></div>
+            <div class="tabs">
+              <button class="${omzetMode === 'harian' ? 'on' : ''}" onclick="omzetMode='harian';render()">Harian</button>
+              <button class="${omzetMode === 'bulanan' ? 'on' : ''}" onclick="omzetMode='bulanan';render()">Bulanan</button>
+              <button class="${omzetMode === 'tahunan' ? 'on' : ''}" onclick="omzetMode='tahunan';render()">Tahunan</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            ${pickerControl}
+            <span class="sp"></span>
+            <small class="note">Menampilkan data: <b>${esc(periodeLabel)}</b></small>
+          </div>
+
+          <div class="grid-kpi" style="margin-bottom:20px">
+            <div class="kpi c-grn lt"><small>Omzet (${esc(periodeLabel)})</small><b>${rp(totalOmzetTerpilih)}</b></div>
+            <div class="kpi c-blu lt"><small>Transaksi Berhasil</small><b>${selectedOrders.length} pesanan</b></div>
+            <div class="kpi c-yel lt"><small>Total Produk Terjual</small><b>${totalItemTerpilih} item</b></div>
+          </div>
+
+          <div class="tbl-wrap">
+            <table class="itbl">
+              <thead>
+                <tr>
+                  <th>ID Pesanan</th>
+                  <th>Waktu Transaksi</th>
+                  <th>Pembeli</th>
+                  <th>Item Dibeli</th>
+                  <th>Metode</th>
+                  <th>Nominal</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${selectedOrders.map(o => {
+                  const items = Object.entries(o.it || {}).map(([k, q]) => {
+                    const [pid, vr] = k.split('|');
+                    const prod = products.find(x => x.id == pid);
+                    return `${prod ? esc(prod.n) : 'Produk #' + pid}${vr ? ' (' + esc(vr) + ')' : ''} ×${q}`;
+                  }).join('<br>');
+                  return `
+                    <tr>
+                      <td><b>${esc(o.id)}</b></td>
+                      <td><small class="note">${tgl(o.at)}</small></td>
+                      <td>${esc(o.addr?.nama || '-')}</td>
+                      <td>${items}</td>
+                      <td><small class="note">${esc(o.metode || '-')}</small></td>
+                      <td><b style="color:var(--grn)">${rp(o.total)}</b></td>
+                    </tr>`;
+                }).join('') || `<tr><td colspan="6" class="note" style="text-align:center;padding:24px">Tidak ada transaksi dibayar pada ${esc(periodeLabel)}.</td></tr>`}
+              </tbody>
+            </table>
+          </div>`;
+      } else {
+        const filteredProds = products.filter(p =>
+          !searchQ ||
+          p.n.toLowerCase().includes(searchQ) ||
+          (p.pl || '').toLowerCase().includes(searchQ)
+        );
+        content = `
+          <div class="sec-h">
+            <div><h2>Kelola Produk & Stok</h2><p>Perubahan harga dan stok langsung ter-update ke halaman pembeli secara real-time.</p></div>
+            <input class="in s" style="max-width:260px" placeholder="Cari nama produk / konsol..." value="${esc(searchQ)}" oninput="searchQ=this.value.toLowerCase();render()">
+          </div>
+          <div>
+            ${filteredProds.map(p => `
+              <div class="prod-item">
+                <div class="th c-${p.c || 'yel'} ${p.img ? 'img' : ''} sm" ${p.img ? `style="background-image:url('${esc(p.img)}')"` : ''}></div>
+                <div style="flex:1;min-width:200px">
+                  <b class="f">${esc(p.n)}</b><br>
+                  <small class="note">${esc(p.pl)} · ${esc(p.cat)} · ${p.sold || 0} terjual</small>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <small class="note">Harga:</small>
+                  <input class="in s" style="width:130px" type="number" step="1000" value="${p.p}" onchange="changePrice(${p.id}, this.value)">
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <small class="note">Stok:</small>
+                  <button class="b xs ic" onclick="changeStock(${p.id}, -1)">−</button>
+                  <b style="min-width:28px;text-align:center;color:${p.s === 0 ? 'var(--pink)' : 'inherit'}">${p.s}</b>
+                  <button class="b xs ic" onclick="changeStock(${p.id}, 1)">+</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>`;
+      }
+
+      main.innerHTML = `
+        <div class="grid-kpi" style="margin-top:8px">
+          <div class="kpi c-yel lt"><small>Omzet Dibayar</small><b>${rp(omzet)}</b></div>
+          <div class="kpi c-blu lt"><small>Total Pesanan</small><b>${validOrders.length}</b></div>
+          <div class="kpi c-pink lt"><small>Perlu Dikirim</small><b>${perluKirim}</b></div>
+          <div class="kpi c-grn lt"><small>Stok Menipis (≤3)</small><b>${stokMenipis}</b></div>
+        </div>
+        ${content}
+      `;
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="14"/></filter><filter id="b3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+<linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1f5c"/><stop offset=".55" stop-color="#5b2a9e"/><stop offset="1" stop-color="#ff4f6e"/></linearGradient>
+<linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".35" stop-color="#fff" stop-opacity=".0"/><stop offset=".45" stop-color="#fff" stop-opacity=".25"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset="1" stop-color="#c99a2e"/></linearGradient>
+<clipPath id="cl"><rect width="380" height="240" rx="20"/></clipPath>
+</defs>
+<ellipse cx="400" cy="470" rx="240" ry="24" fill="#000" opacity=".4" filter="url(#sh)"/>
+<!-- kartu belakang -->
+<g transform="translate(250 150) rotate(-12)"><rect width="380" height="240" rx="20" fill="#0B0820" opacity=".9"/><rect width="380" height="240" rx="20" fill="#2EE6A0" opacity=".85"/></g>
+<!-- kartu depan -->
+<g transform="translate(200 205) rotate(-4)">
+ <rect x="4" y="10" width="380" height="240" rx="20" fill="#000" opacity=".35" filter="url(#b3)"/>
+ <g clip-path="url(#cl)">
+  <rect width="380" height="240" fill="url(#c)"/>
+  <circle cx="330" cy="40" r="120" fill="#fff" opacity=".06"/><circle cx="360" cy="210" r="80" fill="#fff" opacity=".07"/>
+  <g opacity=".12" fill="none" stroke="#fff" stroke-width="10"><path d="M250 260L330 120L410 260"/></g>
+  <rect width="380" height="240" fill="url(#h)"/>
+ </g>
+ <g transform="translate(26 26)" stroke="#0B0820" stroke-width="1.5"><rect width="13" height="13" rx="3" fill="#FF4F6E"/><rect x="15" width="13" height="13" rx="3" fill="#fff"/><rect x="30" width="13" height="13" rx="3" fill="#2EE6A0"/><rect y="15" width="13" height="13" rx="3" fill="#4CC9F0"/><rect x="15" y="15" width="13" height="13" rx="3" fill="#B388FF"/><rect x="30" y="15" width="13" height="13" rx="3" fill="#FFA01C"/></g>
+ <text x="80" y="50" font-family="Fredoka,Arial,sans-serif" font-weight="700" font-size="24" fill="#fff">FUNKUY</text>
+ <text x="26" y="118" font-family="Arial,sans-serif" font-size="13" letter-spacing="3" fill="#fff" opacity=".8">VOUCHER GAME</text>
+ <text x="26" y="160" font-family="Fredoka,Arial,sans-serif" font-weight="700" font-size="40" fill="#fff">Rp100.000</text>
+ <text x="26" y="214" font-family="monospace" font-size="15" letter-spacing="2" fill="#fff" opacity=".7">XXXX-XXXX-XXXX</text>
+ <rect x="300" y="100" width="52" height="40" rx="7" fill="url(#chip)"/><path d="M300 120H352M326 100V140M313 100V140M339 100V140" stroke="#a37a1c" stroke-width="1.2"/>
+</g></svg>

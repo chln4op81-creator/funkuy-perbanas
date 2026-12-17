@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<defs>
+ <linearGradient id="side" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef0f4"/><stop offset="1" stop-color="#c7ccd4"/>
+ </linearGradient>
+ <linearGradient id="sideL" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff" stop-opacity=".9"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/>
+ </linearGradient>
+ <linearGradient id="front" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#dfe2e8"/><stop offset="1" stop-color="#b9bec7"/>
+ </linearGradient>
+ <linearGradient id="core" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#2a2c32"/><stop offset="1" stop-color="#0c0d0f"/>
+ </linearGradient>
+ <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#2b2d33"/><stop offset=".5" stop-color="#14151a"/><stop offset="1" stop-color="#25272d"/>
+ </linearGradient>
+ <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="14"/></filter>
+ <filter id="gl" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<ellipse cx="450" cy="512" rx="200" ry="26" fill="#000" opacity=".42" filter="url(#sh)"/>
+<!-- stand -->
+<ellipse cx="452" cy="506" rx="70" ry="14" fill="#0c0d10"/>
+<!-- sisi lebar (panel putih) -->
+<path d="M372 168L566 112L566 452L372 516Z" fill="url(#side)"/>
+<path d="M372 168L566 112L566 452L372 516Z" fill="url(#sideL)" opacity=".7"/>
+<!-- panel bawah glossy hitam di sisi -->
+<path d="M372 400L566 346L566 452L372 516Z" fill="url(#gloss)"/>
+<path d="M372 400L566 346" stroke="#9aa0aa" stroke-width="1.5"/>
+<path d="M378 404L560 352" stroke="#fff" stroke-width="1" opacity=".25"/>
+<!-- muka depan (tipis) -->
+<path d="M322 150L372 168L372 516L322 496Z" fill="url(#front)"/>
+<path d="M340 156.5L354 161.5L354 509.5L340 503Z" fill="url(#core)"/>
+<path d="M322 382L340 388.5M354 393.5L372 400" stroke="#9aa0aa" stroke-width="1.2"/>
+<path d="M322 382L372 400L372 516L322 496Z" fill="url(#gloss)" opacity=".9"/>
+<!-- atas -->
+<path d="M322 150L372 168L566 112L516 96Z" fill="#f7f8fa"/>
+<path d="M340 156.5L354 161.5L548 105.5L534 100.5Z" fill="url(#core)"/>
+<path d="M322 150L372 168L566 112" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M372 168V516" stroke="#fff" stroke-width="1.5" opacity=".8"/>
+<!-- port & LED di inti -->
+<rect x="343" y="430" width="8" height="12" rx="2" fill="#000"/><rect x="343" y="448" width="8" height="12" rx="2" fill="#000"/>
+<circle cx="347" cy="200" r="2.4" fill="#fff"/><circle cx="347" cy="200" r="7" fill="#cfe6ff" opacity=".6" filter="url(#gl)"/>
+<!-- ventilasi tipis di sisi atas -->
+<g stroke="#c2c7cf" stroke-width="1.6" opacity=".8"><path d="M400 176L540 136"/><path d="M400 184L540 144"/></g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="14"/></filter><filter id="b3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+<linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3f49"/><stop offset="1" stop-color="#1a1b20"/></linearGradient>
+<radialGradient id="g" cx=".35" cy=".15" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<pattern id="tx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="#fff" opacity=".035"/></pattern>
+</defs>
+<ellipse cx="400" cy="455" rx="300" ry="28" fill="#000" opacity=".4" filter="url(#sh)"/>
+<path id="b" d="M210 180H590A100 100 0 0 1 690 280V340A100 100 0 0 1 590 440H210A100 100 0 0 1 110 340V280A100 100 0 0 1 210 180Z" fill="#101114" transform="translate(0 12)"/>
+<path d="M210 180H590A100 100 0 0 1 690 280V340A100 100 0 0 1 590 440H210A100 100 0 0 1 110 340V280A100 100 0 0 1 210 180Z" fill="url(#t)"/>
+<path d="M210 180H590A100 100 0 0 1 690 280V340A100 100 0 0 1 590 440H210A100 100 0 0 1 110 340V280A100 100 0 0 1 210 180Z" fill="url(#tx)"/>
+<path d="M210 180H590A100 100 0 0 1 690 280V340A100 100 0 0 1 590 440H210A100 100 0 0 1 110 340V280A100 100 0 0 1 210 180Z" fill="url(#g)"/>
+<!-- jahitan & resleting -->
+<path d="M214 198H586A84 84 0 0 1 672 282V338A84 84 0 0 1 586 422H214A84 84 0 0 1 128 338V282A84 84 0 0 1 214 198Z" fill="none" stroke="#0c0d10" stroke-width="9"/>
+<path d="M214 198H586A84 84 0 0 1 672 282V338A84 84 0 0 1 586 422H214A84 84 0 0 1 128 338V282A84 84 0 0 1 214 198Z" fill="none" stroke="#5b5f69" stroke-width="3" stroke-dasharray="2 3"/>
+<path d="M226 214H574A70 70 0 0 1 656 284V336A70 70 0 0 1 574 406H226A70 70 0 0 1 144 336V284A70 70 0 0 1 226 214Z" fill="none" stroke="#6a6e78" stroke-width="1.2" stroke-dasharray="5 5" opacity=".7"/>
+<!-- tarikan resleting -->
+<g transform="translate(560 198)"><rect x="-10" y="-8" width="20" height="16" rx="4" fill="#c9ccd3"/><rect x="-6" y="6" width="12" height="40" rx="6" fill="#d7dae0" stroke="#8d929c" stroke-width="1.5"/><rect x="-2" y="30" width="4" height="10" rx="2" fill="#8d929c"/></g>
+<!-- strap -->
+<path d="M110 300C70 300 60 250 90 240" fill="none" stroke="#202227" stroke-width="14" stroke-linecap="round"/>
+<!-- label karet -->
+<rect x="330" y="296" width="140" height="36" rx="10" fill="#15161a" stroke="#3a3d45" stroke-width="2"/>
+<g transform="translate(355 304)" stroke="#0B0820" stroke-width="1"><rect width="8" height="8" rx="2" fill="#FF4F6E"/><rect x="9" width="8" height="8" rx="2" fill="#fff"/><rect x="18" width="8" height="8" rx="2" fill="#2EE6A0"/><rect y="9" width="8" height="8" rx="2" fill="#4CC9F0"/><rect x="9" y="9" width="8" height="8" rx="2" fill="#B388FF"/><rect x="18" y="9" width="8" height="8" rx="2" fill="#FFA01C"/></g>
+<text x="390" y="320" font-family="Fredoka,Arial,sans-serif" font-weight="700" font-size="15" fill="#e8eaf0">FUNKUY</text></svg>

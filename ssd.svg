@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="14"/></filter><filter id="b3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4e58"/><stop offset="1" stop-color="#1e2025"/></linearGradient>
+<linearGradient id="e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#202226"/><stop offset="1" stop-color="#0c0d0f"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e3036"/><stop offset="1" stop-color="#121316"/></linearGradient>
+<radialGradient id="g" cx=".3" cy=".2" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="380" cy="430" rx="250" ry="30" fill="#000" opacity=".4" filter="url(#sh)"/>
+<!-- kabel -->
+<path d="M560 330C640 350 690 400 660 450C640 480 560 470 520 500" fill="none" stroke="#141519" stroke-width="12" stroke-linecap="round"/>
+<path d="M560 328C636 348 684 396 656 446" fill="none" stroke="#fff" stroke-width="2" opacity=".15"/>
+<rect x="520" y="316" width="50" height="26" rx="8" fill="url(#c)" transform="rotate(14 545 329)"/>
+<!-- badan -->
+<g transform="rotate(-8 380 330)">
+<rect x="210" y="262" width="330" height="150" rx="34" fill="url(#e)"/>
+<rect x="210" y="236" width="330" height="150" rx="34" fill="url(#t)"/>
+<rect x="210" y="236" width="330" height="150" rx="34" fill="url(#g)"/>
+<rect x="212" y="238" width="326" height="146" rx="32" fill="none" stroke="#fff" stroke-width="1.5" opacity=".25"/>
+<rect x="236" y="262" width="278" height="98" rx="18" fill="none" stroke="#000" stroke-width="2" opacity=".35"/>
+<text x="258" y="320" font-family="Fredoka,Arial,sans-serif" font-weight="700" font-size="30" fill="#e8eaf0" opacity=".85">2TB</text>
+<text x="258" y="342" font-family="Arial,sans-serif" font-size="11" letter-spacing="3" fill="#a9adb7">PORTABLE SSD</text>
+<circle cx="494" cy="282" r="4" fill="#2EE6A0"/><circle cx="494" cy="282" r="9" fill="#2EE6A0" opacity=".35" filter="url(#b3)"/>
+</g></svg>

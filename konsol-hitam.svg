@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<defs>
+ <linearGradient id="front" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#3a3d44"/><stop offset=".5" stop-color="#25272c"/><stop offset="1" stop-color="#141518"/>
+ </linearGradient>
+ <linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#1c1d21"/><stop offset="1" stop-color="#0d0e10"/>
+ </linearGradient>
+ <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#55585f"/><stop offset="1" stop-color="#2f3136"/>
+ </linearGradient>
+ <radialGradient id="vent" cx=".5" cy=".5" r=".5">
+  <stop offset="0" stop-color="#050506"/><stop offset=".85" stop-color="#121316"/><stop offset="1" stop-color="#2a2c31"/>
+ </radialGradient>
+ <pattern id="holes" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="2.6" fill="#3b3e45"/></pattern>
+ <linearGradient id="refl" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+ </linearGradient>
+ <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="14"/></filter>
+ <filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="4"/></filter>
+ <clipPath id="topc"><path d="M290 148L432 176L552 140L412 116Z"/></clipPath>
+</defs>
+<g transform="translate(400 320) scale(1.18) translate(-421 -320)">
+<!-- bayangan -->
+<ellipse cx="430" cy="505" rx="190" ry="30" fill="#000" opacity=".45" filter="url(#sh)"/>
+<path d="M300 488L432 522L548 474L560 488L432 532L290 496Z" fill="#000" opacity=".35" filter="url(#glow)"/>
+<!-- sisi kanan -->
+<path d="M432 176L552 140L552 470L432 516Z" fill="url(#side)"/>
+<!-- muka depan -->
+<path d="M290 148L432 176L432 516L290 484Z" fill="url(#front)"/>
+<path d="M290 148L432 176L432 516L290 484Z" fill="url(#refl)"/>
+<!-- atas -->
+<path d="M290 148L432 176L552 140L412 116Z" fill="url(#top)"/>
+<g clip-path="url(#topc)">
+ <g transform="matrix(.73 .144 .62 -.185 421 146)">
+  <circle r="78" fill="url(#vent)" transform="scale(1)"/>
+  <circle r="74" fill="url(#holes)" opacity=".9"/>
+  <circle r="78" fill="none" stroke="#1a1b1f" stroke-width="5"/>
+ </g>
+</g>
+<!-- garis tepi (highlight) -->
+<path d="M290 148L432 176L552 140" fill="none" stroke="#8a8e97" stroke-width="2" opacity=".7" stroke-linejoin="round"/>
+<path d="M432 176L432 516" stroke="#6a6e77" stroke-width="2" opacity=".7"/>
+<path d="M290 148L290 484" stroke="#4a4d55" stroke-width="1.5" opacity=".6"/>
+<!-- slot disc -->
+<path d="M396 196L404 198L404 452L396 450Z" fill="#050506"/>
+<path d="M404 198L405 198L405 452L404 452Z" fill="#5b5f68" opacity=".6"/>
+<!-- tombol power -->
+<circle cx="316" cy="182" r="9" fill="#e9f3ff" opacity=".6" filter="url(#glow)"/>
+<ellipse cx="316" cy="182" rx="7" ry="7.5" fill="#101114"/>
+<ellipse cx="316" cy="182" rx="4" ry="4.3" fill="#e9f3ff"/>
+<!-- port depan -->
+<path d="M306 440L330 445L330 452L306 447Z" fill="#050506"/>
+<path d="M340 447L364 452L364 459L340 454Z" fill="#050506"/>
+<path d="M306 440L330 445" stroke="#6a6e77" stroke-width="1" opacity=".6"/>
+<path d="M340 447L364 452" stroke="#6a6e77" stroke-width="1" opacity=".6"/>
+<!-- tombol eject -->
+<path d="M378 202L386 204L386 216L378 214Z" fill="#0b0c0e"/>
+<!-- ventilasi sisi bawah -->
+<g stroke="#000" stroke-width="2" opacity=".55">
+ <path d="M452 486L532 456"/><path d="M452 494L532 464"/><path d="M452 502L532 472"/>
+</g>
+<!-- kaki -->
+<path d="M300 486L424 516L424 522L300 492Z" fill="#000" opacity=".8"/>
+</g>
+</svg>
